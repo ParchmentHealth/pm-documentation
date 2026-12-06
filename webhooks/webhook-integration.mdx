@@ -272,7 +272,14 @@ Parchment sends webhooks for these event types:
 | `prescription.ceased` | A prescription was ceased | Live |
 | `prescription.cancelled` | A prescription was cancelled | Live |
 | `prescription.reissued` | A prescription was reissued | Live |
+| `prescription.queue_created` | A script was added to the prescriber approval queue | Sandbox |
+| `prescription.queue_approved` | A queued script was approved | Sandbox |
+| `prescription.queue_rejected` | A queued script was rejected | Sandbox |
 | `prescription.updated` | A prescription was modified | Coming Soon |
 
 See [Webhook Events](/webhooks/webhook-events) for detailed payload examples.
+
+<Warning>
+  New event types are added without notice. Return `200` for any `event_type` you do not handle. A `4xx` response is not retried, so the event is lost.
+</Warning>
 

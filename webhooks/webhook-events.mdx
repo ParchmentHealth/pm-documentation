@@ -458,6 +458,85 @@ the delivery state as at that event. The webhook payload itself carries IDs only
 ---
 
 
+## Prescription Queue Events
+
+A queued script is a draft waiting for the assigned prescriber to approve it. It is not a prescription. Queue events carry IDs only, never drug details.
+
+| Event | Sent when |
+|-------|-----------|
+| `prescription.queue_created` | A script is added to the queue. |
+| `prescription.queue_approved` | The assigned prescriber approves the script. |
+| `prescription.queue_rejected` | A prescriber or queue manager rejects the script. |
+
+<CodeGroup>
+
+```json Example Payload
+{
+  "event_type": "prescription.queue_approved",
+  "event_id": "evt_d4e5f6a7b8c9d0e1f2a3b4c5d6e7f8a9",
+  "timestamp": "2026-12-04T06:15:18.786Z",
+  "partner_id": "demo",
+  "organization_id": "7fa84d2b-26d7-4c71-9b5b-e591eff97e7d",
+  "data": {
+    "queue_id": "3b9f1c2e-8d4a-4f6b-9c1e-2a7d5e8f0b13",
+    "patient_id": "f03b972b-53ea-452d-ae48-024817f6c3b0",
+    "partner_patient_id": "PMS-000123",
+    "user_id": "8e1c9bab-6614-4723-8981-87c8fa026dae",
+    "scid": "2TM1XVXBJRWXH8NM68"
+  },
+  "metadata": {
+    "reserved_1": null,
+    "reserved_2": null,
+    "reserved_3": null
+  }
+}
+```
+
+```typescript TypeScript Type
+interface PrescriptionQueueEvent {
+  event_type:
+    | 'prescription.queue_created'
+    | 'prescription.queue_approved'
+    | 'prescription.queue_rejected';
+  event_id: string;
+  timestamp: string; // ISO 8601
+  partner_id: string;
+  organization_id: string; // UUID
+  data: {
+    queue_id: string; // UUID
+    patient_id: string; // UUID
+    partner_patient_id: string; // '' when the patient was not created by you
+    user_id: string; // UUID - assigned prescriber
+    scid?: string; // queue_approved only, when known
+  };
+  metadata: {
+    reserved_1: null;
+    reserved_2: null;
+    reserved_3: null;
+  };
+}
+```
+
+</CodeGroup>
+
+**Data Fields:**
+
+| Field | Type | Description |
+|-------|------|-------------|
+| `queue_id` | string | ID of the queued script. The same on every event for that script. |
+| `patient_id` | string | Parchment patient ID (UUID). |
+| `partner_patient_id` | string | Your patient ID. Empty string if the patient was not created by you. |
+| `user_id` | string | The assigned prescriber, on every event. |
+| `scid` | string | SCID of the prescription issued from the script. `queue_approved` only; may be absent. |
+
+**Notes:**
+- An approval also sends `prescription.created` for the issued script. The two can arrive in either order; match them on `scid`.
+- No event is sent when a queued script expires (after 90 days). Age out pending items on your side.
+- `metadata` fields are always `null` on queue events.
+
+---
+
+
 ## Event Filtering
 
 ### By Event Type
@@ -485,7 +564,15 @@ app.post('/webhook', (req, res) => {
       handlePrescriptionReissued(event);
       break;
 
-    // Handle other events...
+    case 'prescription.queue_created':
+    case 'prescription.queue_approved':
+    case 'prescription.queue_rejected':
+      handleQueueEvent(event);
+      break;
+
+    default:
+      // Ignore event types you do not handle - new types are added over time
+      break;
   }
 
   res.status(200).json({ received: true });

@@ -173,7 +173,6 @@ There is no `partner_user_id`. Map `user_id` to your own record.
 | `prescriber_number` | `provider`, unless `prescriber_type` is `T` | Max 10 characters. |
 | `provider_number` | No | Max 10 characters. |
 | `ahpra_number` | No | 3-letter prefix + 10 digits, e.g. `MED0000932846`. |
-| `erx_entity_id` | No | Exactly 5 alphanumeric characters. |
 | `phone` | No | Australian number, e.g. `0412345678`, `+61412345678` or `1300123456`. Spaces and dashes are stripped. Stored on the provider record. |
 | `australian_address` | No | Object: `street_number` (max 12), `street_name` (max 100), `suburb` (max 100), `state` (`VIC`, `NSW`, `QLD`, `WA`, `SA`, `TAS`, `ACT`, `NT`; full names accepted), `postcode` (4 digits). All five required when sent. Stored on the provider record. |
 | `title`, `hospital_provider_number` | No | Free text. |

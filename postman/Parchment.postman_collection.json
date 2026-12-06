@@ -1902,7 +1902,7 @@
             ],
             "body": {
               "mode": "raw",
-              "raw": "{\n    \"provider_details\": {\n        \"given_name\":\"Been\",\n        \"family_name\": \"Shepardd\",\n        \"date_of_birth\": \"1975-11-11\",\n        \"sex\": \"M\",\n        \"phone\": \"0432333333\",\n        \"hpii_number\": \"8003614900014554\",\n        \"prescriber_type\": \"M\",\n        \"prescriber_number\": \"1234567\",\n        \"provider_number\": \"123456789T\",\n        \"qualifications\": \"MBBS\",\n        \"erx_entity_id\": \"F3WFX\"\n    }\n}",
+              "raw": "{\n    \"provider_details\": {\n        \"given_name\":\"Been\",\n        \"family_name\": \"Shepardd\",\n        \"date_of_birth\": \"1975-11-11\",\n        \"sex\": \"M\",\n        \"phone\": \"0432333333\",\n        \"hpii_number\": \"8003614900014554\",\n        \"prescriber_type\": \"M\",\n        \"prescriber_number\": \"1234567\",\n        \"provider_number\": \"123456789T\",\n        \"qualifications\": \"MBBS\"\n    }\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -2123,6 +2123,167 @@
                   "value": "20b04934-2ce5-4628-bc6e-ea1cd3b729e3"
                 }
               ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Set Prescription Taking Now",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{accessToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "x-organization-secret",
+                "value": "{{organizationSecret}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/external/v1/organizations/{{organizationId}}/users/{{userId}}/patients/:patient_id/prescriptions/:scid/taking-now",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "external",
+                "v1",
+                "organizations",
+                "{{organizationId}}",
+                "users",
+                "{{userId}}",
+                "patients",
+                ":patient_id",
+                "prescriptions",
+                ":scid",
+                "taking-now"
+              ],
+              "variable": [
+                {
+                  "key": "patient_id",
+                  "value": "20b04934-2ce5-4628-bc6e-ea1cd3b729e3"
+                },
+                {
+                  "key": "scid",
+                  "value": "ABC123"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"is_taking_now\": true\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Read Patient Medications",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{accessToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [
+              {
+                "key": "x-organization-secret",
+                "value": "{{organizationSecret}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/external/v1/organizations/{{organizationId}}/patients/:patient_id/medications",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "external",
+                "v1",
+                "organizations",
+                "{{organizationId}}",
+                "patients",
+                ":patient_id",
+                "medications"
+              ],
+              "variable": [
+                {
+                  "key": "patient_id",
+                  "value": "20b04934-2ce5-4628-bc6e-ea1cd3b729e3"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update Patient Medications",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{accessToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "PUT",
+            "header": [
+              {
+                "key": "x-organization-secret",
+                "value": "{{organizationSecret}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/external/v1/organizations/{{organizationId}}/patients/:patient_id/medications",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "external",
+                "v1",
+                "organizations",
+                "{{organizationId}}",
+                "patients",
+                ":patient_id",
+                "medications"
+              ],
+              "variable": [
+                {
+                  "key": "patient_id",
+                  "value": "20b04934-2ce5-4628-bc6e-ea1cd3b729e3"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"medications\": [\n    {\n      \"product_pack_id\": \"3f6c2a1e-8b4d-4e2a-9c1f-5d7e8a9b0c12\"\n    },\n    {\n      \"amt_code\": \"1236641000168103\"\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
             }
           },
           "response": []

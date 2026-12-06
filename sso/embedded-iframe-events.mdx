@@ -36,6 +36,9 @@ window.addEventListener('message', (event) => {
   switch (event.data.type) {
     case 'prescription.created':
     case 'prescription.cancelled':
+    case 'prescription.queue_created':
+    case 'prescription.queue_approved':
+    case 'prescription.queue_rejected':
       refreshPrescriptions(event.data.data.patient_id)
       break
     case 'flow.finished':
@@ -72,6 +75,9 @@ Always check `event.origin`. Ignore event types you do not know; more can be add
 | `embed.ready` | The embedded page has loaded | `organization_id`, `patient_id` |
 | `prescription.created` | A prescription is created. Same meaning as the webhook | `organization_id`, `patient_id`, `partner_patient_id` |
 | `prescription.cancelled` | An issued prescription is cancelled. Same meaning as the webhook | `organization_id`, `patient_id`, `partner_patient_id` |
+| `prescription.queue_created` | A draft is saved to the Rx Queue. Same meaning as the webhook | `organization_id`, `queue_id`, `patient_id`, `partner_patient_id`, `user_id` |
+| `prescription.queue_approved` | A queued draft is approved. Same meaning as the webhook | `organization_id`, `queue_id`, `patient_id`, `partner_patient_id`, `user_id`, `scid` (when present) |
+| `prescription.queue_rejected` | A queued draft is rejected. Amending a draft rejects the old item and creates a new one. Same meaning as the webhook | `organization_id`, `queue_id`, `patient_id`, `partner_patient_id`, `user_id` |
 | `flow.finished` | The doctor clicks **Done** | `organization_id`, `patient_id` |
 | `session.expired` | The session ended. Start a new SSO to continue | `reason`: `token_expired` |
 | `sso.failed` | Sign-in did not complete | `reason`: `expired`, `mfa_cancelled` or `failed` |
