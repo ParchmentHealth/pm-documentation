@@ -198,7 +198,6 @@ When it is false, the other flags say why:
 | --- | --- |
 | `hpii_verified` | HPI-I not confirmed by the HI Service. Send the correct identity to Update User. |
 | `erx_registered` | No eRx entity ID yet. Parchment issues it once the profile is verified. |
-| `mims_ready` | Medication catalogue still provisioning. Automatic. |
 | `account_enabled` | Account is disabled. Re-enable it. |
 | `profile_complete` | Prescriber profile incomplete. Advisory only; does not block `can_prescribe`. |
 
@@ -271,7 +270,7 @@ Every key is always present; an unset value is `null`.
 | `hpii_verified`    | boolean | HPI-I confirmed against the HI Service                  |
 | `profile_complete` | boolean | Prescriber profile complete. Advisory                   |
 | `erx_registered`   | boolean | eRx entity ID issued                                    |
-| `mims_ready`    | boolean | Medication catalogue provisioned                        |
+| `mims_ready`       | boolean | Deprecated. Always `true`; not part of `can_prescribe`   |
 | `account_enabled`  | boolean | Account is not disabled                                 |
 
 ## Path Parameters
